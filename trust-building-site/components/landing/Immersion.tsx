@@ -50,6 +50,20 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
                     </li>
                   ))}
                 </ol>
+                {/* V5, phones and tablets: the steps become a swipe carousel; this is its counter and progress. */}
+                <div className="imm5 v5-only">
+                  <div className="imm5__row">
+                    <span className="imm5__n"><b data-im-n="1">01</b> / {'0' + n}</span>
+                    <span className="imm5__label" data-im-label="1">{IMM_STEPS[0].label4 ?? IMM_STEPS[0].label}</span>
+                  </div>
+                  <div className="imm5__segs" role="group" aria-label="Immersion steps">
+                    {IMM_STEPS.map((s, i) => (
+                      <button key={s.label} type="button" className="imm5__seg" data-im-go={i} data-label={s.label4 ?? s.label} aria-label={`Show step ${i + 1}: ${s.label4 ?? s.label}`}>
+                        <span data-im-fill="1" style={{ transform: `scaleX(${i === 0 ? 1 : 0})` }} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
               <div className="imm__counter">
                 <div className="imm__num" aria-hidden="true">
@@ -72,9 +86,12 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
               {IMM_STEPS.map((s, i) => (
                 <div key={s.label} id={'im-c' + i} className="imm__card" style={{ zIndex: i + 1, transform: i === 0 ? 'none' : 'translate3d(0,110%,0)' }}>
                   <img id={'im-i' + i} src={s.src} alt={s.alt} draggable={false} />
-                  {/* V5, phones and tablets: the stage becomes a swipeable reel, so each image carries its own caption. */}
+                  {/* V5, phones and tablets: one card per step, with the picture cut for a narrow card and its own caption. */}
+                  <div className={`imm__frame imm__frame--${s.shots.length} v5-only`} role="img" aria-label={s.alt}>
+                    {s.shots.map(src => <img key={src} src={src} alt="" draggable={false} loading="lazy" />)}
+                  </div>
                   <div className="imm__cap v5-only">
-                    <span>{'0' + (i + 1)} · {s.label4 ?? s.label}</span>
+                    <span>{s.tag}</span>
                     <p>{s.line}</p>
                     <Link href={immersionHref(s.city)} className="imm__capgo" aria-label={`View the ${cityName(s.city)} event`}>View event <span aria-hidden="true">→</span></Link>
                   </div>

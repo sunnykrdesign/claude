@@ -66,8 +66,8 @@ export class LandingMotion {
   private sc?: HeroCarousel;
   /** Hero carousel scale set in CSS (--rig-scale), or null for the default. */
   private rigS: number | null = null;
-  /** V5 convocation rail: last scroll position, and the angle and speed of the cards' swing. */
-  private cvL = 0; private swA = 0; private swW = 0;
+  /** V5 immersion carousel (phones and tablets): last scroll position and step shown. */
+  private imL = -1; private imIdx = -1;
 
   constructor(private hooks: MotionHooks) {
     this.motion = document.documentElement.classList.contains('motion');
@@ -112,6 +112,12 @@ export class LandingMotion {
     if ('ResizeObserver' in window) { this.ro = new ResizeObserver(() => this.measure()); const r = this.$('root'); if (r) this.ro.observe(r); }
     document.fonts?.ready.then(() => this.measure());
 
+    // V5 immersion carousel: tapping a step in the progress line scrolls to its card.
+    on(document, 'click', (e: MouseEvent) => {
+      const b = (e.target as Element).closest?.<HTMLElement>('[data-im-go]'), rm = this.$('im-media');
+      if (!b || !rm || rm.children.length < 2) return;
+      rm.scrollTo({ left: this.imStep(rm) * Number(b.dataset.imGo), behavior: this.reduced ? 'auto' : 'smooth' });
+    });
     this.bindRails();
     this.bindMarquees();
     this.bindSwipe();
@@ -354,21 +360,26 @@ export class LandingMotion {
       const t = cl(cs.scrollLeft / Math.max(1, cs.scrollWidth - cs.clientWidth)), tx = -cs.scrollLeft;
       if (!this.reduced) this.cvImgs.forEach(o => { const r = (o.x + tx + o.w / 2 - vw / 2) / vw; this.set(o.img, 'transform', `translate3d(${(-r * 7).toFixed(2)}%,0,0) scale(1.16)`); });
       this.set($('cv-bar'), 'transform', `scaleX(${t.toFixed(4)})`);
-      // V5: the cards hang from a line, so they lean while the rail moves and swing back when it
-      // stops: a damped pendulum chasing the rail's speed (about 1.6 swings a second, a few degrees).
-      const tr = $('cv-track');
-      if (tr && document.documentElement.dataset.ver === '5' && !this.reduced) {
-        const s = Math.min(0.05, dt / 1000), v = (cs.scrollLeft - this.cvL) / Math.max(s, 0.001);
-        const lean = Math.max(-3.2, Math.min(3.2, v * 0.0026)), W = 10, Z = 0.34;
-        this.swW += (W * W * (lean - this.swA) - 2 * Z * W * this.swW) * s;
-        this.swA += this.swW * s;
-        if (Math.abs(this.swA) < 0.02 && Math.abs(this.swW) < 0.1 && lean === 0) this.swA = this.swW = 0;
-        this.set(tr, '--sway', this.swA.toFixed(3) + 'deg');
-      }
-      this.cvL = cs.scrollLeft;
     }
 
     this.pin(m.im, sy);
+
+    // V5 on phones and tablets: the immersion steps are a swipe carousel, and its counter and
+    // progress line follow the swipe.
+    const rm = $('im-media');
+    if (rm && rm.scrollLeft !== this.imL && rm.children.length > 1 && rm.scrollWidth > rm.clientWidth + 8) {
+      this.imL = rm.scrollLeft;
+      const pos = rm.scrollLeft / Math.max(1, this.imStep(rm)), idx = Math.round(pos);
+      const segs = document.querySelectorAll<HTMLElement>('[data-im-go]');
+      segs.forEach((b, i) => this.set(b.querySelector<HTMLElement>('[data-im-fill]'), 'transform', `scaleX(${cl(pos - i + 1).toFixed(3)})`));
+      if (idx !== this.imIdx && segs[idx]) {
+        this.imIdx = idx;
+        const n = document.querySelector('[data-im-n]'), l = document.querySelector('[data-im-label]');
+        if (n) n.textContent = '0' + (idx + 1);
+        if (l) l.textContent = segs[idx].dataset.label ?? '';
+        segs.forEach((b, i) => { if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      }
+    }
 
     if (m.ab && !this.reduced && sy + vh > m.ab.top && sy < m.ab.top + m.ab.h) {
       const q = cl((sy + vh - m.ab.top) / (vh + m.ab.h));
@@ -443,6 +454,9 @@ export class LandingMotion {
     this.set($('im-roll'), 'transform', `translate3d(0,${(-seg).toFixed(4)}em,0)`);
     this.set($('im-bg'), 'transform', `scale(${(1.14 - t * 0.12).toFixed(4)})`);
   }
+
+  /** Distance from one carousel card to the next. */
+  private imStep(rm: HTMLElement) { return (rm.children[1] as HTMLElement).offsetLeft - (rm.children[0] as HTMLElement).offsetLeft; }
 
   /** Scroll the sticky stage to show step `i`. */
   goStep(i: number) {
