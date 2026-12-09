@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
 import { IMMERSIONS, immersionHref } from '@/lib/immersions';
 import { IMM_CARDS, IMM_STEPS } from '@/lib/landing';
@@ -13,21 +14,22 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
         <div className="imm__sticky">
           <img id="im-bg" className="imm__bg" src="/assets/cafe.webp" alt="" />
           <div className="imm__shade" />
-          <Link href="/immersion/" className="viewall viewall--dark imm__all">View all →</Link>
+          <Link href="/immersion/" className="viewall viewall--dark imm__all"><Copy old="View all" v4="Explore immersion experiences" /> →</Link>
           <div className="imm__grid">
             <div className="imm__left">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
                 <div data-lines="1" className="shead__titles">
                   <span className="eyebrow eyebrow--lg">03</span>
                   <h2 id="imm-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Immersion</span></span></h2>
-                  <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1">When the course <span className="soft">stepped off the screen.</span></span></span></p>
+                  <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1"><Copy old={<>When the course <span className="soft">stepped off the screen.</span></>} v4={<>There’s a lot to look forward to <span className="soft">between classes.</span></>} /></span></span></p>
                 </div>
+                <p className="imm__p v4-only">You could meet someone working in a field you want to enter, or get a fresh perspective on a challenge from your own workplace. See what learners took away from meeting in person.</p>
                 <ol className="imm__steps" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                   {IMM_STEPS.map((s, i) => (
                     <li key={s.label} id={'im-s' + i} className={'imm-step' + (i === 0 ? ' is-active' : '')}>
                       <span data-fill="1" className="imm-step__fill" style={{ transform: `scaleX(${i === 0 ? 1 : 0})` }} />
                       <button type="button" className="imm-step__go" onClick={() => goStep(i)}>
-                        <span>{'0' + (i + 1)}</span><span>{s.label}</span>
+                        <span>{'0' + (i + 1)}</span><span>{s.label4 ? <Copy old={s.label} v4={s.label4} /> : s.label}</span>
                       </button>
                       <Link
                         href={immersionHref(s.city)}
@@ -71,10 +73,13 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
 
       <div className="subhead">
         <h3 data-lines="1" className="subhead__h3">
-          <span className="ln"><span data-ln="1">One week on campus,</span></span>
-          <span className="ln"><span data-ln="1" className="accent">frame by frame.</span></span>
+          <span className="ln"><span data-ln="1"><Copy old="One week on campus," v4="Save yourself" /></span></span>
+          <span className="ln"><span data-ln="1" className="accent"><Copy old="frame by frame." v4="a seat on campus." /></span></span>
         </h3>
-        <p data-rv="1" className="subhead__p">Faculty, mentors and founders in the same room as the learners they teach.</p>
+        <div className="subhead__side">
+          <p data-rv="1" className="subhead__p"><Copy old="Faculty, mentors and founders in the same room as the learners they teach." v4="Meet the classmates you’ll study with and the faculty you’ll learn from. Get a glimpse of campus life from learners who’ve experienced it." /></p>
+          <span data-rv="1" className="v4-only"><Link href="/immersion/" className="viewall">See campus moments →</Link></span>
+        </div>
       </div>
       <div data-drag="1" className="irail">
         {IMM_CARDS.map(c => (

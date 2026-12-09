@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
 import { ABROAD_POSTS } from '@/lib/landing';
 import { ABROAD_HREF, ABROAD_VIDEOS } from '@/lib/posts';
@@ -21,9 +22,9 @@ export function StudyAbroad({ active, go, onPause }: Props) {
         <div data-lines="1" className="shead__titles">
           <span className="eyebrow eyebrow--lg">02</span>
           <h2 id="abroad-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Study abroad</span></span></h2>
-          <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1">When the classroom <span className="soft">got a passport.</span></span></span></p>
+          <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1"><Copy old={<>When the classroom <span className="soft">got a passport.</span></>} v4={<>The university you’ve been looking up <span className="soft">could be where you’re headed.</span></>} /></span></span></p>
         </div>
-        <p data-rv="1" className="shead__p">Some learners took their programme further than their desk. These are the posts they wrote from the other side.</p>
+        <p data-rv="1" className="shead__p"><Copy old="Some learners took their programme further than their desk. These are the posts they wrote from the other side." v4="Right now, you’re researching. Soon, you could be exploring a campus abroad. Hear from learners who made the move." /></p>
       </div>
 
       <div id="ab-panel" data-rv="1" className="panel">
@@ -31,8 +32,8 @@ export function StudyAbroad({ active, go, onPause }: Props) {
           <img id="ab-bg" className="panel__bg" src="/assets/sa-plane.webp" alt="" />
           <div className="panel__shade" />
         </div>
-        <Link href={ABROAD_HREF} className="viewall viewall--white panel__all">View all →</Link>
-        <h3 className="panel__h3">They left for a degree. <em>They wrote home on LinkedIn.</em></h3>
+        <Link href={ABROAD_HREF} className="viewall viewall--white panel__all"><Copy old="View all" v4="Explore their study abroad experiences" /> →</Link>
+        <h3 className="panel__h3"><Copy old={<>They left for a degree. <em>They wrote home on LinkedIn.</em></>} v4={<>A little of life <em>over there.</em></>} /></h3>
 
         <div
           id="ab-stage"
@@ -85,9 +86,9 @@ export function StudyAbroad({ active, go, onPause }: Props) {
       <div className="panel-foot">
         <div className="subhead">
           <h3 data-lines="1" className="subhead__h3">
-            <span className="ln"><span data-ln="1">Hear from the <span style={{ color: 'var(--red-deep)' }}>upGrad</span> learner</span></span>
+            <span className="ln"><span data-ln="1"><Copy old={<>Hear from the <span style={{ color: 'var(--red-deep)' }}>upGrad</span> learner</>} v4={<>How’s it going <span style={{ color: 'var(--red-deep)' }}>over there?</span></>} /></span></span>
           </h3>
-          <p data-rv="1" className="subhead__p">Real voices, real struggles, and triumphs. Hear the unscripted stories of learners who forged lifelong friendships through late-night study sessions.</p>
+          <p data-rv="1" className="subhead__p"><Copy old="Real voices, real struggles, and triumphs. Hear the unscripted stories of learners who forged lifelong friendships through late-night study sessions." v4="Hear learners talk about settling in and what studying abroad has been like for them." /></p>
         </div>
         <div data-drag="1" className="vrail">
           {ABROAD_VIDEOS.map(v => (

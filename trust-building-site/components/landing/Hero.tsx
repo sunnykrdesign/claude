@@ -1,5 +1,6 @@
 import { LiActions, LiHead } from '@/components/LiParts';
-import { HERO_POSTS, MANIFESTO, POST_COUNT, type HeroPost } from '@/lib/landing';
+import { Copy } from '@/components/Copy';
+import { HERO_POSTS, MANIFESTO, MANIFESTO_V4, MANIFESTO_V4_BODY, POST_COUNT, type HeroPost } from '@/lib/landing';
 
 export function Hero({ onRead }: { onRead: (e: React.MouseEvent) => void }) {
   return (
@@ -13,7 +14,7 @@ export function Hero({ onRead }: { onRead: (e: React.MouseEvent) => void }) {
           <span className="ln"><span data-ln="1">Don’t take our word for it.</span></span>
           <span className="ln"><span data-ln="1" className="accent">Take theirs.</span></span>
         </h1>
-        <p data-hf="1" className="hero__lede">Real posts from upGrad learners, on their own profiles, in their own words.</p>
+        <p data-hf="1" className="hero__lede"><Copy old="Real posts from upGrad learners, on their own profiles, in their own words." v4="A university you’ve always wanted to attend. A graduation you can already picture your family at. See what learning with upGrad has meant to people who once stood where you are." /></p>
       </div>
 
       <div
@@ -42,7 +43,7 @@ export function Hero({ onRead }: { onRead: (e: React.MouseEvent) => void }) {
           <span className="hero__numlabel">Posts, all still live</span>
         </div>
         <span aria-hidden="true" />
-        <a href="#p5-man" className="pill hero__cta" onClick={onRead}>Read their posts<span className="arr arr--y">↓</span></a>
+        <a href="#p5-man" className="pill hero__cta" onClick={onRead}>{<Copy old="Read their posts" v4="Meet our learners" />}<span className="arr arr--y">↓</span></a>
       </div>
     </section>
   );
@@ -97,13 +98,21 @@ export function Manifesto() {
       <div className="man__inner">
         <span className="eyebrow eyebrow--dark">Why this page exists</span>
         <p id="man-words" className="man__text">
-          {MANIFESTO.map(({ w, em }, i) => (
-            <span key={i}>
-              {em ? <em data-w="1">{w}</em> : <span data-w="1">{w}</span>}{' '}
-            </span>
-          ))}
+          <Copy old={<Words words={MANIFESTO} />} v4={<Words words={MANIFESTO_V4} />} />
         </p>
+        <div className="man__body v4-only">
+          {MANIFESTO_V4_BODY.map(t => <p key={t} data-rv="1">{t}</p>)}
+        </div>
       </div>
     </section>
   );
+}
+
+/** Words that brighten one by one as the section scrolls past. */
+function Words({ words }: { words: { w: string; em?: boolean }[] }) {
+  return words.map(({ w, em }, i) => (
+    <span key={i}>
+      {em ? <em data-w="1">{w}</em> : <span data-w="1">{w}</span>}{' '}
+    </span>
+  ));
 }

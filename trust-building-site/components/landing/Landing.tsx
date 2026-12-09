@@ -8,6 +8,7 @@ import { Convocation } from './Convocation';
 import { StudyAbroad } from './StudyAbroad';
 import { Immersion } from './Immersion';
 import { Close, Words } from './Words';
+import { Copy } from '@/components/Copy';
 
 export function Landing() {
   const [hdr, setHdr] = useState<HeaderState>({ solid: false, hide: false, sec: '' });
@@ -85,7 +86,7 @@ export function Landing() {
 
       <footer className="foot">
         <span className="logo">upGrad</span>
-        <p>Every post on this page links to the live original on its author’s profile. We didn’t edit a word.</p>
+        <p><Copy old="Every post on this page links to the live original on its author’s profile. We didn’t edit a word." v4="Explore posts shared by upGrad learners. Each post links to the original on its author’s profile." /></p>
       </footer>
     </div>
   );

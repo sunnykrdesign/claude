@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Copy } from '@/components/Copy';
 import { FeedPost } from '@/components/PostCard';
 import { POST_COUNT } from '@/lib/landing';
 import { MARQUEE_A, MARQUEE_B, POSTS_HREF, type Post } from '@/lib/posts';
@@ -12,11 +13,12 @@ export function Words() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span className="eyebrow">04 · In their own words</span>
           <h2 id="words-h" data-lines="1" className="words__h2">
-            <span className="ln"><span data-ln="1">{count} learners wrote about us.</span></span>
-            <span className="ln"><span data-ln="1" className="soft">We didn’t edit a word.</span></span>
+            <span className="ln"><span data-ln="1"><Copy old={`${count} learners wrote about us.`} v4="“I’ve been meaning to do this”" /></span></span>
+            <span className="ln"><span data-ln="1" className="soft"><Copy old="We didn’t edit a word." v4="looks good in the past tense." /></span></span>
           </h2>
+          <p data-rv="1" className="shead__p words__p v4-only">What would make going back to studying worth it for you? As you weigh your options, hear what our learners have to say about their programmes and where the experience has taken them.</p>
         </div>
-        <span data-rv="1"><Link href={POSTS_HREF} className="words__all">Read all {count} posts →</Link></span>
+        <span data-rv="1"><Link href={POSTS_HREF} className="words__all"><Copy old={`Read all ${count} posts`} v4="Read learner posts" /> →</Link></span>
       </div>
       <div className="words__rows">
         <MarqueeRow dir={-1} items={MARQUEE_A} />
@@ -41,13 +43,13 @@ export function Close() {
       <div className="close__inner">
         <span data-rv="1" className="close__eyebrow">Your turn</span>
         <h2 id="close-h" data-lines="1" className="close__h2">
-          <span className="ln"><span data-ln="1">The next post</span></span>
-          <span className="ln"><span data-ln="1" className="it">could be yours.</span></span>
+          <span className="ln"><span data-ln="1"><Copy old="The next post" v4="What have you been" /></span></span>
+          <span className="ln"><span data-ln="1" className="it"><Copy old="could be yours." v4="meaning to do?" /></span></span>
         </h2>
-        <p data-rv="1" className="close__p">Tell us where you’re starting from and we’ll show you the programmes the people in these posts took.</p>
+        <p data-rv="1" className="close__p"><Copy old="Tell us where you’re starting from and we’ll show you the programmes the people in these posts took." v4="Find a programme that brings you closer." /></p>
         <div data-rv="1" className="close__ctas">
           <a href="#" className="pill close__primary">Explore programmes<span className="arr arr--x">→</span></a>
-          <Link href={POSTS_HREF} className="pill close__ghost">Read all {count} posts</Link>
+          <Link href={POSTS_HREF} className="pill close__ghost"><Copy old={`Read all ${count} posts`} v4="Read more learner stories" /></Link>
         </div>
       </div>
     </section>

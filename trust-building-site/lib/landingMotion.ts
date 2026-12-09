@@ -298,7 +298,8 @@ export class LandingMotion {
     const g = (id: string): Box | null => { const el = this.$(id); if (!el) return null; const r = el.getBoundingClientRect(); return { id, el, top: r.top + scrollY, h: r.height }; };
     this.m = { hero: g('p5-hero'), words: g('man-words'), im: g('im-stage'), ab: g('ab-panel'), close: g('p5-close') };
     this.secs = ['p5-conv', 'p5-abroad', 'p5-imm', 'p5-words'].map(g).filter((b): b is Box => !!b);
-    this.words = [...document.querySelectorAll<HTMLElement>('[data-w]')];
+    // Only the words showing: each design version has its own text in the same block.
+    this.words = [...document.querySelectorAll<HTMLElement>('[data-w]')].filter(w => w.offsetParent);
     const tr = this.$('cv-track');
     if (tr) this.cvImgs = [...tr.querySelectorAll<HTMLElement>('[data-cvimg="1"]')].map(img => { const f = img.closest<HTMLElement>('[data-cvcard]')!; return { img, x: f.offsetLeft, w: f.offsetWidth }; });
     this.mqs.forEach((o, el) => { o.half = el.scrollWidth / 2; });

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
 import { CONVOCATIONS, convocationHref } from '@/lib/convocations';
 import { CONV_STRIP } from '@/lib/landing';
@@ -12,10 +13,10 @@ export function Convocation() {
             <div data-lines="1" className="shead__titles">
               <span className="eyebrow eyebrow--lg">01</span>
               <h2 id="conv-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Convocation</span></span></h2>
-              <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1">Months on screen. <span className="soft">One day on stage.</span></span></span></p>
+              <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1"><Copy old={<>Months on screen. <span className="soft">One day on stage.</span></>} v4={<>You’ve pictured yourself <span className="soft">in that graduation gown.</span></>} /></span></span></p>
             </div>
-            <p data-rv="1" className="shead__p">Trade your virtual classroom for the campus grounds as you finally meet the peers you’ve studied alongside for months.</p>
-            <span data-rv="1" className="conv__all"><Link href="/convocation/" className="viewall">View all →</Link></span>
+            <p data-rv="1" className="shead__p"><Copy old="Trade your virtual classroom for the campus grounds as you finally meet the peers you’ve studied alongside for months." v4="Your name is called. Your family’s chasing the perfect photo. Until your day comes, see how our learners celebrated theirs." /></p>
+            <span data-rv="1" className="conv__all"><Link href="/convocation/" className="viewall"><Copy old="View all" v4="See their graduation moments" /> →</Link></span>
           </div>
 
           <div id="cv-scroll" data-drag="1" className="conv__scroll">

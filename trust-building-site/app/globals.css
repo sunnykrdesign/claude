@@ -202,6 +202,9 @@ html.motion .detail [data-rv].is-in { opacity: 1; transform: none; filter: blur(
 .man__inner { max-width: 1320px; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); }
 .man__text { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.8vw, 80px); line-height: 1.06; letter-spacing: -.025em; color: var(--cream); text-wrap: pretty; }
 .man__text em { color: var(--red-bright); }
+/* V4: the introduction's body copy under the statement. */
+.man__body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px clamp(24px, 4vw, 64px); max-width: 980px; }
+.man__body p { margin: 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: var(--on-dark-muted); text-wrap: pretty; }
 
 /* ───────────────────────── Section heads ───────────────────────── */
 .shead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 0 var(--pad-x); }
@@ -213,6 +216,7 @@ html.motion .detail [data-rv].is-in { opacity: 1; transform: none; filter: blur(
 .subhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding: clamp(80px, 11vh, 120px) var(--pad-x) 30px; }
 .subhead__h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4.2vw, 64px); line-height: 1; letter-spacing: -.03em; }
 .subhead__p { margin: 0; max-width: 440px; font-size: 15px; line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.subhead__side { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 
 /* ───────────────────────── 02 Convocation ───────────────────────── */
 .conv__stage { position: relative; }
@@ -277,6 +281,8 @@ html.motion .detail [data-rv].is-in { opacity: 1; transform: none; filter: blur(
 .imm__left { flex: 1 1 300px; max-width: 440px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 0; color: var(--white); }
 .imm__left .eyebrow { color: rgba(255, 255, 255, .82); }
 .imm__left .shead__sub .soft { color: rgba(255, 255, 255, .82); }
+.imm__p { margin: 0; max-width: 400px; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; color: rgba(255, 255, 255, .82); text-wrap: pretty; }
+.words__p { margin-top: 4px; max-width: 520px; }
 .imm__steps { display: flex; flex-direction: column; }
 .imm-step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-top: 1px solid rgba(255, 255, 255, .2); opacity: .55; transition: opacity .4s; }
 .imm-step:hover, .imm-step.is-active { opacity: 1; }
@@ -624,53 +630,55 @@ html.motion [data-kb] { animation: kb 2.2s var(--ease) .1s both; }
 .postlink { display: block; color: inherit; }
 .postlink:focus-visible .pc { outline: 2px solid var(--red); outline-offset: 3px; }
 
-/* ───────────────────────── Version toggle (V1 / V2 / V3) ───────────────────────── */
-/* Each version builds on the last: V2-only content shows in V3 too. */
+/* ───────────────────────── Version toggle (V1–V4) ───────────────────────── */
+/* Each version builds on the last: V2-only content shows in V3 and V4 too, and V4 is V3 with new copy. */
 [hidden] { display: none !important; }
-html[data-ver='1'] .v2-only, html:is([data-ver='2'], [data-ver='3']) .v1-only { display: none !important; }
+html[data-ver='1'] .v2-only, html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .v1-only { display: none !important; }
+/* V4 is V3's design with the updated copy (components/Copy.tsx). */
+html:not([data-ver='4']) .v4-only, html[data-ver='4'] .pre-v4 { display: none !important; }
 .vtoggle { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 280; display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .vtoggle button { min-width: 44px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(243, 238, 230, .7); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background-color .3s, color .3s; }
 .vtoggle button:hover { color: var(--cream); }
-html[data-ver='1'] .vtoggle [data-set-ver='1'], html[data-ver='2'] .vtoggle [data-set-ver='2'], html[data-ver='3'] .vtoggle [data-set-ver='3'] { background: var(--cream); color: var(--ink); }
+html[data-ver='1'] .vtoggle [data-set-ver='1'], html[data-ver='2'] .vtoggle [data-set-ver='2'], html[data-ver='3'] .vtoggle [data-set-ver='3'], html[data-ver='4'] .vtoggle [data-set-ver='4'] { background: var(--cream); color: var(--ink); }
 
 /* V2: "View all" links become solid pill buttons so they stand out. */
-html:is([data-ver='2'], [data-ver='3']) :is(.viewall, .words__all) {
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) :is(.viewall, .words__all) {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px;
   background: var(--red); color: var(--white); font-size: 15px; font-weight: 600; text-shadow: none;
   box-shadow: none;
   transition: background-color .3s var(--ease);
 }
-html:is([data-ver='2'], [data-ver='3']) :is(.viewall, .words__all):hover { background: var(--red-deep); color: var(--white); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) :is(.viewall, .words__all):hover { background: var(--red-deep); color: var(--white); }
 
 /* V2: LinkedIn post cards in the rails: the tall V2 card (V1 height + 81px) at 80%,
    then 20% taller again. The photo keeps its V1 size and the text gets the rest (up to 5 lines). */
-html:is([data-ver='2'], [data-ver='3']) .pt--sm { --v2-h: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); height: var(--v2-h); }
-html:is([data-ver='2'], [data-ver='3']) .pt--sm .pt__text { flex: 1 1 auto; min-height: 0; font-size: 13px; line-height: 1.5; -webkit-line-clamp: 5; }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm { --v2-h: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); height: var(--v2-h); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm .pt__text { flex: 1 1 auto; min-height: 0; font-size: 13px; line-height: 1.5; -webkit-line-clamp: 5; }
 /* The photo stays at its V1 size: V1 card height minus the card's 132px of other content. */
-html:is([data-ver='2'], [data-ver='3']) .pt--sm .pt__photo { flex: none; min-height: 0; height: calc(max(300px, min(39vh, 336px)) - 132px); }
-html:is([data-ver='2'], [data-ver='3']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); }
-html:is([data-ver='2'], [data-ver='3']) .cvquote blockquote p { font-size: clamp(22px, 1.9vw, 30px); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm .pt__photo { flex: none; min-height: 0; height: calc(max(300px, min(39vh, 336px)) - 132px); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .cvquote blockquote p { font-size: clamp(22px, 1.9vw, 30px); }
 
 /* V3: Fraunces for display type (DM Sans stays for body). Fraunces is much wider than
    Instrument Serif, so the big headline sizes come down and tracking loosens a little. */
-html[data-ver='3'] { --serif: var(--font-fraunces), 'Fraunces', Georgia, serif; }
-html[data-ver='3'] :is(.hero__h1, .shead__h2, .words__h2, .close__h2, .d-h1, .d-h2, .man__text, .subhead__h3, .panel__h3, .shead__sub) { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-weight: 400; }
-html[data-ver='3'] .hero__h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
-html[data-ver='3'] .shead__h2 { font-size: clamp(46px, 5.2vw, 84px); letter-spacing: -.035em; line-height: .95; }
-html[data-ver='3'] .shead__sub { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.01em; line-height: 1.2; }
-html[data-ver='3'] .man__text { font-size: clamp(30px, 3.9vw, 64px); letter-spacing: -.02em; line-height: 1.12; }
-html[data-ver='3'] .subhead__h3 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.025em; line-height: 1.05; }
-html[data-ver='3'] .panel-foot .subhead__h3 > .ln > span { font-size: 32px; }
-html[data-ver='3'] .panel__h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.12; letter-spacing: -.01em; }
-html[data-ver='3'] .words__h2 { font-size: clamp(38px, 4.8vw, 76px); letter-spacing: -.03em; line-height: 1; }
-html[data-ver='3'] .close__h2 { font-size: clamp(50px, 8vw, 140px); letter-spacing: -.035em; line-height: .95; }
-html[data-ver='3'] .d-h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
-html[data-ver='3'] .d-h2 { font-size: clamp(34px, 3.8vw, 60px); letter-spacing: -.03em; line-height: 1; }
-html[data-ver='3'] .cvquote blockquote p { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; }
-html[data-ver='3'] :is(.pre__pct, .hero__num, .imm__numwin, .imm__text p, .d-fact span:last-child, .ocard__title, .icard__title, .imd__brew span, .imd__about p, .cvd__about p) { letter-spacing: -.02em; }
+html:is([data-ver='3'], [data-ver='4']) { --serif: var(--font-fraunces), 'Fraunces', Georgia, serif; }
+html:is([data-ver='3'], [data-ver='4']) :is(.hero__h1, .shead__h2, .words__h2, .close__h2, .d-h1, .d-h2, .man__text, .subhead__h3, .panel__h3, .shead__sub) { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-weight: 400; }
+html:is([data-ver='3'], [data-ver='4']) .hero__h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4']) .shead__h2 { font-size: clamp(46px, 5.2vw, 84px); letter-spacing: -.035em; line-height: .95; }
+html:is([data-ver='3'], [data-ver='4']) .shead__sub { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.01em; line-height: 1.2; }
+html:is([data-ver='3'], [data-ver='4']) .man__text { font-size: clamp(30px, 3.9vw, 64px); letter-spacing: -.02em; line-height: 1.12; }
+html:is([data-ver='3'], [data-ver='4']) .subhead__h3 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.025em; line-height: 1.05; }
+html:is([data-ver='3'], [data-ver='4']) .panel-foot .subhead__h3 > .ln > span { font-size: 32px; }
+html:is([data-ver='3'], [data-ver='4']) .panel__h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.12; letter-spacing: -.01em; }
+html:is([data-ver='3'], [data-ver='4']) .words__h2 { font-size: clamp(38px, 4.8vw, 76px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4']) .close__h2 { font-size: clamp(50px, 8vw, 140px); letter-spacing: -.035em; line-height: .95; }
+html:is([data-ver='3'], [data-ver='4']) .d-h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4']) .d-h2 { font-size: clamp(34px, 3.8vw, 60px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4']) .cvquote blockquote p { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; }
+html:is([data-ver='3'], [data-ver='4']) :is(.pre__pct, .hero__num, .imm__numwin, .imm__text p, .d-fact span:last-child, .ocard__title, .icard__title, .imd__brew span, .imd__about p, .cvd__about p) { letter-spacing: -.02em; }
 /* Keep the hero's bottom row clear of the version toggle in the bottom-left corner. */
 .hero__foot { bottom: max(clamp(24px, 4vh, 40px), 64px); }
-html[data-ver='3'] .hero__h1 .ln > span { text-wrap: balance; }
+html:is([data-ver='3'], [data-ver='4']) .hero__h1 .ln > span { text-wrap: balance; }
 
 /* ───────────────────────── LinkedIn post header and footer ("Wall of Voices" Figma, 1386:3603) ─────────────────────────
    Sizes are in --u, one design pixel at the design card's 381px inner width; each card sets it for its own width. */
@@ -693,33 +701,33 @@ html[data-ver='3'] .hero__h1 .ln > span { text-wrap: balance; }
 
 /* V3: the hero posts take the same header and footer, scaled to the 300px card (298px inside the border);
    the "Read on LinkedIn" strip stays at the bottom. */
-html[data-ver='3'] .lpost { --u: calc(298px / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: calc(12 * var(--u)); }
-html[data-ver='3'] .lpost :is(.li__head, .li__actions) { font-family: var(--sans); }
-html[data-ver='3'] .lpost .li__actions { margin: 0; }
-html[data-ver='3'] .lpost__body { padding-top: 8px; }
+html:is([data-ver='3'], [data-ver='4']) .lpost { --u: calc(298px / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: calc(12 * var(--u)); }
+html:is([data-ver='3'], [data-ver='4']) .lpost :is(.li__head, .li__actions) { font-family: var(--sans); }
+html:is([data-ver='3'], [data-ver='4']) .lpost .li__actions { margin: 0; }
+html:is([data-ver='3'], [data-ver='4']) .lpost__body { padding-top: 8px; }
 /* The photo (or the PMP badge) sits inset with rounded corners, like the photos on the cards below, lined up with the text. */
-html[data-ver='3'] :is(.lpost__photo, .lpost__badge) { width: calc(100% - 32px); margin: 0 16px; border-radius: 10px; overflow: hidden; }
-html[data-ver='3'] .hero__veil { border-radius: calc(12px * 298 / 381); }
+html:is([data-ver='3'], [data-ver='4']) :is(.lpost__photo, .lpost__badge) { width: calc(100% - 32px); margin: 0 16px; border-radius: 10px; overflow: hidden; }
+html:is([data-ver='3'], [data-ver='4']) .hero__veil { border-radius: calc(12px * 298 / 381); }
 
 /* ───────────────────────── V3: LinkedIn header and footer on the V2 post cards ─────────────────────────
    The text and photo stay as they are; the header, footer and frame are the LinkedIn design's, scaled to the card:
    --u is one design pixel at the design card's 381px inner width (0.78px on a 300px rail tile), never more than 1px.
    The rail tiles grow by the header's extra height so their photos keep the same size. */
-html:not([data-ver='3']) .v3-only, html[data-ver='3'] .not-v3 { display: none !important; }
-html[data-ver='3'] :is(.pt, .pc) { container-type: inline-size; --u: min(1px, 100cqi / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: 12px; }
-html[data-ver='3'] :is(.pt, .pc) :is(.li__head, .li__actions) { font-family: var(--sans); }
+html:is([data-ver='1'], [data-ver='2']) .v3-only, html:is([data-ver='3'], [data-ver='4']) .not-v3 { display: none !important; }
+html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) { container-type: inline-size; --u: min(1px, 100cqi / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: 12px; }
+html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) :is(.li__head, .li__actions) { font-family: var(--sans); }
 /* The footer sits right under the photo (or text), 1 design pixel off the bottom edge. */
-html[data-ver='3'] :is(.pt, .pc) .li__actions { margin: auto 0 var(--u); }
-html[data-ver='3'] .pt { padding: 0; gap: 0; }
-html[data-ver='3'] .pt--sm { height: calc(var(--v2-h) + 16px); border-radius: calc(12px * 298 / 381); }
+html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) .li__actions { margin: auto 0 var(--u); }
+html:is([data-ver='3'], [data-ver='4']) .pt { padding: 0; gap: 0; }
+html:is([data-ver='3'], [data-ver='4']) .pt--sm { height: calc(var(--v2-h) + 16px); border-radius: calc(12px * 298 / 381); }
 /* 14px from the card edge, as before, now inside the 1px border. */
-html[data-ver='3'] .pt--sm :is(.pt__text, .pt__photo) { margin: 8px 13px 0; }
-html[data-ver='3'] .pt--lg { height: calc(clamp(460px, 36vw, 500px) + 14px); }
-html[data-ver='3'] .pt--lg :is(.pt__text, .pt__photo) { margin: 12px 19px 0; }
+html:is([data-ver='3'], [data-ver='4']) .pt--sm :is(.pt__text, .pt__photo) { margin: 8px 13px 0; }
+html:is([data-ver='3'], [data-ver='4']) .pt--lg { height: calc(clamp(460px, 36vw, 500px) + 14px); }
+html:is([data-ver='3'], [data-ver='4']) .pt--lg :is(.pt__text, .pt__photo) { margin: 12px 19px 0; }
 /* The study abroad slide's corners (and its shadow) follow the card's. */
-html[data-ver='3'] .sa-slot { border-radius: 12px; }
-html[data-ver='3'] .pc .pc__text { padding-top: 8px; }
+html:is([data-ver='3'], [data-ver='4']) .sa-slot { border-radius: 12px; }
+html:is([data-ver='3'], [data-ver='4']) .pc .pc__text { padding-top: 8px; }
 /* The post photo sits inset with rounded corners, lined up with the text, as on the rail cards and hero posts. */
-html[data-ver='3'] .pc__photo { margin: 14px 18px 0; border-radius: 10px; }
-html[data-ver='3'] .pc--card .pc__photo { margin: 12px 16px 0; }
-html[data-ver='3'] .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2 + 16px); }
+html:is([data-ver='3'], [data-ver='4']) .pc__photo { margin: 14px 18px 0; border-radius: 10px; }
+html:is([data-ver='3'], [data-ver='4']) .pc--card .pc__photo { margin: 12px 16px 0; }
+html:is([data-ver='3'], [data-ver='4']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2 + 16px); }

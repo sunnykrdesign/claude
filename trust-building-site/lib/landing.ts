@@ -31,6 +31,15 @@ export const MANIFESTO: { w: string; em?: boolean }[] = [
   ...'Nobody asked them to. Nobody paid them.'.split(' ').map(w => ({ w, em: true })),
   ...'We collected the posts, left every word as it was, and linked each one back to the original.'.split(' ').map(w => ({ w })),
 ];
+/** V4 (updated copy): the introduction. */
+export const MANIFESTO_V4: { w: string; em?: boolean }[] = [
+  ...'Before it was a LinkedIn post,'.split(' ').map(w => ({ w })),
+  ...'it was a big decision.'.split(' ').map(w => ({ w, em: true })),
+];
+export const MANIFESTO_V4_BODY = [
+  'You might be wondering how you’ll manage studying alongside work. Or whether you’re ready to move countries for a degree.',
+  'The people featured here had decisions of their own to make. Read what they shared after taking that step.',
+];
 
 /** A photo card in the convocation strip; with `post` it renders as a LinkedIn post instead. */
 export type ConvStripItem =
@@ -59,10 +68,10 @@ export const ABROAD_POSTS: (Post & { photoAlt: string })[] = [
 ];
 
 /** The three sticky immersion steps. Step → city: Chennai, Chandigarh, Ahmedabad. */
-export const IMM_STEPS = [
+export const IMM_STEPS: { label: string; label4?: string; tag: string; line: string; src: string; alt: string; city: string }[] = [
   { label: 'From the Ground Up', tag: 'Immersion · From the Ground Up', line: 'A week on campus turns classmates into a cohort you can shake hands with.', src: '/assets/im3-first.webp', alt: "Saral Purohit's LinkedIn post, From the Ground Up", city: 'chennai' },
   { label: 'Mumbai & Hyderabad', tag: 'Mumbai · Hyderabad', line: 'Two cities, one format: a room full of people who had only met on screen.', src: '/assets/im3-cities.webp', alt: 'Immersion meetups in Mumbai and Hyderabad', city: 'chandigarh' },
-  { label: 'In their words', tag: 'Ankur Nagar, on LinkedIn', line: '“It was a superb event!”', src: '/assets/im3-voices.webp', alt: "Ankur Nagar's LinkedIn post and WhatsApp messages from attendees of From the Ground Up, Mumbai", city: 'ahmedabad' },
+  { label: 'In their words', label4: 'From the learners', tag: 'Ankur Nagar, on LinkedIn', line: '“It was a superb event!”', src: '/assets/im3-voices.webp', alt: "Ankur Nagar's LinkedIn post and WhatsApp messages from attendees of From the Ground Up, Mumbai", city: 'ahmedabad' },
 ];
 
 /** The immersion rail: LinkedIn posts from the week on campus. */
