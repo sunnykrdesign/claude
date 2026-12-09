@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { ChapterHead } from '@/components/ChapterHead';
 import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
-import { CONVOCATIONS, convocationHref } from '@/lib/convocations';
+import { CONVOCATIONS, CONVOCATION_CAMPUSES, convocationHref } from '@/lib/convocations';
 import { CONV_STRIP } from '@/lib/landing';
 
 export function Convocation() {
@@ -9,7 +10,14 @@ export function Convocation() {
     <section id="p5-conv" className="conv" aria-labelledby="conv-h">
       <div className="conv__stage">
         <div className="conv__inner">
-          <div className="shead">
+          <ChapterHead
+            n="01" name="Convocation"
+            meta={`${CONV_STRIP.filter(i => i.kind === 'photo').length} posts · ${CONVOCATION_CAMPUSES.join(' · ')}`}
+            lines={['You’ve pictured yourself', 'in that graduation gown.']}
+            body="Your name is called. Your family’s chasing the perfect photo. Until your day comes, see how our learners celebrated theirs."
+            cta={<Link href="/convocation/" className="viewall">See their graduation moments →</Link>}
+          />
+          <div className="shead pre-v5">
             <div data-lines="1" className="shead__titles">
               <span className="eyebrow eyebrow--lg">01</span>
               <h2 id="conv-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Convocation</span></span></h2>

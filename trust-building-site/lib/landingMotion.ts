@@ -64,6 +64,10 @@ export class LandingMotion {
   private cache = new WeakMap<HTMLElement, Record<string, string>>();
 
   private sc?: HeroCarousel;
+  /** Hero carousel scale set in CSS (--rig-scale), or null for the default. */
+  private rigS: number | null = null;
+  /** V5 convocation rail: last scroll position, and the angle and speed of the cards' swing. */
+  private cvL = 0; private swA = 0; private swW = 0;
 
   constructor(private hooks: MotionHooks) {
     this.motion = document.documentElement.classList.contains('motion');
@@ -286,7 +290,7 @@ export class LandingMotion {
     const vw = innerWidth, T = 5200;
     if (sc.ready && sc.auto && !sc.hover && p < 0.6) { sc.t += dt; if (sc.t >= T) this.scGo(sc.active + 1); }
     this.scPaint(k);
-    const s = Math.max(0.56, Math.min(1, vw / 1100));
+    const s = this.rigS ?? Math.max(0.56, Math.min(1, vw / 1100));
     this.set(sc.rig, 'transform', `scale(${s.toFixed(3)}) rotateX(${(p * 20).toFixed(2)}deg)`);
     this.set(sc.st, 'transform', `translate3d(0,${(-p * 90).toFixed(1)}px,0) scale(${(1 - p * 0.1).toFixed(4)})`);
     this.set(sc.st, 'opacity', Math.max(0, 1 - p * 1.2).toFixed(3));
@@ -298,6 +302,8 @@ export class LandingMotion {
     const g = (id: string): Box | null => { const el = this.$(id); if (!el) return null; const r = el.getBoundingClientRect(); return { id, el, top: r.top + scrollY, h: r.height }; };
     this.m = { hero: g('p5-hero'), words: g('man-words'), im: g('im-stage'), ab: g('ab-panel'), close: g('p5-close') };
     this.secs = ['p5-conv', 'p5-abroad', 'p5-imm', 'p5-words'].map(g).filter((b): b is Box => !!b);
+    const rs = this.sc ? parseFloat(getComputedStyle(this.sc.st).getPropertyValue('--rig-scale')) : 0;
+    this.rigS = rs > 0 ? rs : null;
     // Only the words showing: each design version has its own text in the same block.
     this.words = [...document.querySelectorAll<HTMLElement>('[data-w]')].filter(w => w.offsetParent);
     const tr = this.$('cv-track');
@@ -348,6 +354,18 @@ export class LandingMotion {
       const t = cl(cs.scrollLeft / Math.max(1, cs.scrollWidth - cs.clientWidth)), tx = -cs.scrollLeft;
       if (!this.reduced) this.cvImgs.forEach(o => { const r = (o.x + tx + o.w / 2 - vw / 2) / vw; this.set(o.img, 'transform', `translate3d(${(-r * 7).toFixed(2)}%,0,0) scale(1.16)`); });
       this.set($('cv-bar'), 'transform', `scaleX(${t.toFixed(4)})`);
+      // V5: the cards hang from a line, so they lean while the rail moves and swing back when it
+      // stops: a damped pendulum chasing the rail's speed (about 1.6 swings a second, a few degrees).
+      const tr = $('cv-track');
+      if (tr && document.documentElement.dataset.ver === '5' && !this.reduced) {
+        const s = Math.min(0.05, dt / 1000), v = (cs.scrollLeft - this.cvL) / Math.max(s, 0.001);
+        const lean = Math.max(-3.2, Math.min(3.2, v * 0.0026)), W = 10, Z = 0.34;
+        this.swW += (W * W * (lean - this.swA) - 2 * Z * W * this.swW) * s;
+        this.swA += this.swW * s;
+        if (Math.abs(this.swA) < 0.02 && Math.abs(this.swW) < 0.1 && lean === 0) this.swA = this.swW = 0;
+        this.set(tr, '--sway', this.swA.toFixed(3) + 'deg');
+      }
+      this.cvL = cs.scrollLeft;
     }
 
     this.pin(m.im, sy);

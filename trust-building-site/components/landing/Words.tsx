@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ChapterHead } from '@/components/ChapterHead';
 import { Copy } from '@/components/Copy';
 import { FeedPost } from '@/components/PostCard';
 import { POST_COUNT } from '@/lib/landing';
@@ -9,7 +10,13 @@ const count = POST_COUNT.toLocaleString('en-IN');
 export function Words() {
   return (
     <section id="p5-words" className="words" aria-labelledby="words-h">
-      <div className="shead">
+      <ChapterHead
+        n="05" name="Learner voices" meta={`${count} posts`}
+        lines={['“I’ve been meaning to do this”', 'looks good in the past tense.']}
+        body="What would make going back to studying worth it for you? As you weigh your options, hear what our learners have to say about their programmes and where the experience has taken them."
+        cta={<Link href={POSTS_HREF} className="viewall">Read learner posts →</Link>}
+      />
+      <div className="shead pre-v5">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <span className="eyebrow">04 · In their own words</span>
           <h2 id="words-h" data-lines="1" className="words__h2">

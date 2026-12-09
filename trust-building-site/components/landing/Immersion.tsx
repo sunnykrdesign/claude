@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ChapterHead } from '@/components/ChapterHead';
 import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
 import { IMMERSIONS, immersionHref } from '@/lib/immersions';
@@ -18,12 +19,19 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
           <div className="imm__grid">
             <div className="imm__left">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-                <div data-lines="1" className="shead__titles">
+                <ChapterHead
+                  stack tone="dark" n="03" name="Immersion"
+                  meta={`From the Ground Up · ${IMMERSIONS.length} cities`}
+                  lines={['There’s a lot to look forward to', 'between classes.']}
+                  body="You could meet someone working in a field you want to enter, or get a fresh perspective on a challenge from your own workplace. See what learners took away from meeting in person."
+                  cta={<Link href="/immersion/" className="viewall imm__cta5">Explore immersion experiences →</Link>}
+                />
+                <div data-lines="1" className="shead__titles pre-v5">
                   <span className="eyebrow eyebrow--lg">03</span>
                   <h2 id="imm-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Immersion</span></span></h2>
                   <p className="shead__sub"><span className="ln ln--loose"><span data-ln="1"><Copy old={<>When the course <span className="soft">stepped off the screen.</span></>} v4={<>There’s a lot to look forward to <span className="soft">between classes.</span></>} /></span></span></p>
                 </div>
-                <p className="imm__p v4-only">You could meet someone working in a field you want to enter, or get a fresh perspective on a challenge from your own workplace. See what learners took away from meeting in person.</p>
+                <p className="imm__p v4-only pre-v5">You could meet someone working in a field you want to enter, or get a fresh perspective on a challenge from your own workplace. See what learners took away from meeting in person.</p>
                 <ol className="imm__steps" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                   {IMM_STEPS.map((s, i) => (
                     <li key={s.label} id={'im-s' + i} className={'imm-step' + (i === 0 ? ' is-active' : '')}>
@@ -64,6 +72,12 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
               {IMM_STEPS.map((s, i) => (
                 <div key={s.label} id={'im-c' + i} className="imm__card" style={{ zIndex: i + 1, transform: i === 0 ? 'none' : 'translate3d(0,110%,0)' }}>
                   <img id={'im-i' + i} src={s.src} alt={s.alt} draggable={false} />
+                  {/* V5, phones and tablets: the stage becomes a swipeable reel, so each image carries its own caption. */}
+                  <div className="imm__cap v5-only">
+                    <span>{'0' + (i + 1)} · {s.label4 ?? s.label}</span>
+                    <p>{s.line}</p>
+                    <Link href={immersionHref(s.city)} className="imm__capgo" aria-label={`View the ${cityName(s.city)} event`}>View event <span aria-hidden="true">→</span></Link>
+                  </div>
                 </div>
               ))}
             </div>
@@ -71,7 +85,14 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
         </div>
       </div>
 
-      <div className="subhead">
+      <ChapterHead
+        id="p5-campus" tone="dark" n="04" name="Campus experiences"
+        meta={`${IMM_CARDS.length} posts · ${[...new Set(IMM_CARDS.map(c => c.place))].join(' · ')}`}
+        lines={['Save yourself', 'a seat on campus.']}
+        body="Meet the classmates you’ll study with and the faculty you’ll learn from. Get a glimpse of campus life from learners who’ve experienced it."
+        cta={<Link href="/immersion/" className="viewall">See campus moments →</Link>}
+      />
+      <div className="subhead pre-v5">
         <h3 data-lines="1" className="subhead__h3">
           <span className="ln"><span data-ln="1"><Copy old="One week on campus," v4="Save yourself" /></span></span>
           <span className="ln"><span data-ln="1" className="accent"><Copy old="frame by frame." v4="a seat on campus." /></span></span>

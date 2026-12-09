@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { ChapterHead } from '@/components/ChapterHead';
 import { Copy } from '@/components/Copy';
 import { PostTile } from '@/components/PostCard';
 import { ABROAD_POSTS } from '@/lib/landing';
-import { ABROAD_HREF, ABROAD_VIDEOS } from '@/lib/posts';
+import { ABROAD_HREF, ABROAD_STORY_POSTS, ABROAD_VIDEOS } from '@/lib/posts';
 
 type Props = { active: number; go: (i: number) => void; onPause: (paused: boolean) => void };
 
@@ -18,7 +19,14 @@ export function StudyAbroad({ active, go, onPause }: Props) {
   const n = ABROAD_POSTS.length;
   return (
     <section id="p5-abroad" className="abroad" aria-labelledby="abroad-h">
-      <div className="shead">
+      <ChapterHead
+        n="02" name="Study abroad"
+        meta={`${ABROAD_STORY_POSTS.length} posts · ${ABROAD_VIDEOS.length} videos`}
+        lines={['The university you’ve been looking up', 'could be where you’re headed.']}
+        body="Right now, you’re researching. Soon, you could be exploring a campus abroad. Hear from learners who made the move."
+        cta={<Link href={ABROAD_HREF} className="viewall">Explore their study abroad experiences →</Link>}
+      />
+      <div className="shead pre-v5">
         <div data-lines="1" className="shead__titles">
           <span className="eyebrow eyebrow--lg">02</span>
           <h2 id="abroad-h" className="shead__h2"><span className="ln ln--loose"><span data-ln="1">Study abroad</span></span></h2>
@@ -32,7 +40,7 @@ export function StudyAbroad({ active, go, onPause }: Props) {
           <img id="ab-bg" className="panel__bg" src="/assets/sa-plane.webp" alt="" />
           <div className="panel__shade" />
         </div>
-        <Link href={ABROAD_HREF} className="viewall viewall--white panel__all"><Copy old="View all" v4="Explore their study abroad experiences" /> →</Link>
+        <Link href={ABROAD_HREF} className="viewall viewall--white panel__all pre-v5"><Copy old="View all" v4="Explore their study abroad experiences" /> →</Link>
         <h3 className="panel__h3"><Copy old={<>They left for a degree. <em>They wrote home on LinkedIn.</em></>} v4={<>A little of life <em>over there.</em></>} /></h3>
 
         <div
@@ -80,6 +88,12 @@ export function StudyAbroad({ active, go, onPause }: Props) {
               </div>
             );
           })}
+        </div>
+        {/* V5: visible controls for the carousel (it also swipes, autoplays and takes the arrow keys). */}
+        <div className="sa-ctl v5-only">
+          <button type="button" className="sa-ctl__btn" data-sa="-1" aria-label="Previous post" onClick={() => go(active - 1)}>←</button>
+          <span className="sa-ctl__n"><b data-sa-n="1">{String(active + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}</span>
+          <button type="button" className="sa-ctl__btn" data-sa="1" aria-label="Next post" onClick={() => go(active + 1)}>→</button>
         </div>
       </div>
 

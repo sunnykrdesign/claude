@@ -5,6 +5,15 @@ import type { Post } from './posts';
 
 export const POST_COUNT = 6404;
 
+/** V5: the page's chapters, for the phone index and the footer. */
+export const CHAPTERS: [id: string, label: string][] = [
+  ['p5-conv', 'Convocation'],
+  ['p5-abroad', 'Study abroad'],
+  ['p5-imm', 'Immersion'],
+  ['p5-campus', 'Campus experiences'],
+  ['p5-words', 'Learner voices'],
+];
+
 export const NAV: [id: string, label: string][] = [
   ['p5-conv', 'Convocation'],
   ['p5-abroad', 'Study abroad'],

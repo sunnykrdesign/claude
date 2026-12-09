@@ -630,55 +630,57 @@ html.motion [data-kb] { animation: kb 2.2s var(--ease) .1s both; }
 .postlink { display: block; color: inherit; }
 .postlink:focus-visible .pc { outline: 2px solid var(--red); outline-offset: 3px; }
 
-/* ───────────────────────── Version toggle (V1–V4) ───────────────────────── */
+/* ───────────────────────── Version toggle (V1–V5) ───────────────────────── */
 /* Each version builds on the last: V2-only content shows in V3 and V4 too, and V4 is V3 with new copy. */
 [hidden] { display: none !important; }
-html[data-ver='1'] .v2-only, html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .v1-only { display: none !important; }
+html[data-ver='1'] .v2-only, html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .v1-only { display: none !important; }
 /* V4 is V3's design with the updated copy (components/Copy.tsx). */
-html:not([data-ver='4']) .v4-only, html[data-ver='4'] .pre-v4 { display: none !important; }
+html:not([data-ver='4'], [data-ver='5']) .v4-only, html:is([data-ver='4'], [data-ver='5']) .pre-v4 { display: none !important; }
+/* V5 keeps V4's copy and reworks the layout: its own section headers, phone and tablet layouts, and details. */
+html:not([data-ver='5']) .v5-only, html[data-ver='5'] .pre-v5 { display: none !important; }
 .vtoggle { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 280; display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .vtoggle button { min-width: 44px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(243, 238, 230, .7); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background-color .3s, color .3s; }
 .vtoggle button:hover { color: var(--cream); }
-html[data-ver='1'] .vtoggle [data-set-ver='1'], html[data-ver='2'] .vtoggle [data-set-ver='2'], html[data-ver='3'] .vtoggle [data-set-ver='3'], html[data-ver='4'] .vtoggle [data-set-ver='4'] { background: var(--cream); color: var(--ink); }
+html[data-ver='1'] .vtoggle [data-set-ver='1'], html[data-ver='2'] .vtoggle [data-set-ver='2'], html[data-ver='3'] .vtoggle [data-set-ver='3'], html[data-ver='4'] .vtoggle [data-set-ver='4'], html[data-ver='5'] .vtoggle [data-set-ver='5'] { background: var(--cream); color: var(--ink); }
 
 /* V2: "View all" links become solid pill buttons so they stand out. */
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) :is(.viewall, .words__all) {
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.viewall, .words__all) {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px;
   background: var(--red); color: var(--white); font-size: 15px; font-weight: 600; text-shadow: none;
   box-shadow: none;
   transition: background-color .3s var(--ease);
 }
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) :is(.viewall, .words__all):hover { background: var(--red-deep); color: var(--white); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.viewall, .words__all):hover { background: var(--red-deep); color: var(--white); }
 
 /* V2: LinkedIn post cards in the rails: the tall V2 card (V1 height + 81px) at 80%,
    then 20% taller again. The photo keeps its V1 size and the text gets the rest (up to 5 lines). */
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm { --v2-h: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); height: var(--v2-h); }
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm .pt__text { flex: 1 1 auto; min-height: 0; font-size: 13px; line-height: 1.5; -webkit-line-clamp: 5; }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--sm { --v2-h: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); height: var(--v2-h); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--sm .pt__text { flex: 1 1 auto; min-height: 0; font-size: 13px; line-height: 1.5; -webkit-line-clamp: 5; }
 /* The photo stays at its V1 size: V1 card height minus the card's 132px of other content. */
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .pt--sm .pt__photo { flex: none; min-height: 0; height: calc(max(300px, min(39vh, 336px)) - 132px); }
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); }
-html:is([data-ver='2'], [data-ver='3'], [data-ver='4']) .cvquote blockquote p { font-size: clamp(22px, 1.9vw, 30px); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--sm .pt__photo { flex: none; min-height: 0; height: calc(max(300px, min(39vh, 336px)) - 132px); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2); }
+html:is([data-ver='2'], [data-ver='3'], [data-ver='4'], [data-ver='5']) .cvquote blockquote p { font-size: clamp(22px, 1.9vw, 30px); }
 
 /* V3: Fraunces for display type (DM Sans stays for body). Fraunces is much wider than
    Instrument Serif, so the big headline sizes come down and tracking loosens a little. */
-html:is([data-ver='3'], [data-ver='4']) { --serif: var(--font-fraunces), 'Fraunces', Georgia, serif; }
-html:is([data-ver='3'], [data-ver='4']) :is(.hero__h1, .shead__h2, .words__h2, .close__h2, .d-h1, .d-h2, .man__text, .subhead__h3, .panel__h3, .shead__sub) { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-weight: 400; }
-html:is([data-ver='3'], [data-ver='4']) .hero__h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
-html:is([data-ver='3'], [data-ver='4']) .shead__h2 { font-size: clamp(46px, 5.2vw, 84px); letter-spacing: -.035em; line-height: .95; }
-html:is([data-ver='3'], [data-ver='4']) .shead__sub { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.01em; line-height: 1.2; }
-html:is([data-ver='3'], [data-ver='4']) .man__text { font-size: clamp(30px, 3.9vw, 64px); letter-spacing: -.02em; line-height: 1.12; }
-html:is([data-ver='3'], [data-ver='4']) .subhead__h3 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.025em; line-height: 1.05; }
-html:is([data-ver='3'], [data-ver='4']) .panel-foot .subhead__h3 > .ln > span { font-size: 32px; }
-html:is([data-ver='3'], [data-ver='4']) .panel__h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.12; letter-spacing: -.01em; }
-html:is([data-ver='3'], [data-ver='4']) .words__h2 { font-size: clamp(38px, 4.8vw, 76px); letter-spacing: -.03em; line-height: 1; }
-html:is([data-ver='3'], [data-ver='4']) .close__h2 { font-size: clamp(50px, 8vw, 140px); letter-spacing: -.035em; line-height: .95; }
-html:is([data-ver='3'], [data-ver='4']) .d-h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
-html:is([data-ver='3'], [data-ver='4']) .d-h2 { font-size: clamp(34px, 3.8vw, 60px); letter-spacing: -.03em; line-height: 1; }
-html:is([data-ver='3'], [data-ver='4']) .cvquote blockquote p { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; }
-html:is([data-ver='3'], [data-ver='4']) :is(.pre__pct, .hero__num, .imm__numwin, .imm__text p, .d-fact span:last-child, .ocard__title, .icard__title, .imd__brew span, .imd__about p, .cvd__about p) { letter-spacing: -.02em; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) { --serif: var(--font-fraunces), 'Fraunces', Georgia, serif; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.hero__h1, .shead__h2, .words__h2, .close__h2, .d-h1, .d-h2, .man__text, .subhead__h3, .panel__h3, .shead__sub) { font-variation-settings: 'opsz' 144, 'SOFT' 50; font-weight: 400; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .hero__h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .shead__h2 { font-size: clamp(46px, 5.2vw, 84px); letter-spacing: -.035em; line-height: .95; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .shead__sub { font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.01em; line-height: 1.2; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .man__text { font-size: clamp(30px, 3.9vw, 64px); letter-spacing: -.02em; line-height: 1.12; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .subhead__h3 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.025em; line-height: 1.05; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .panel-foot .subhead__h3 > .ln > span { font-size: 32px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .panel__h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.12; letter-spacing: -.01em; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .words__h2 { font-size: clamp(38px, 4.8vw, 76px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .close__h2 { font-size: clamp(50px, 8vw, 140px); letter-spacing: -.035em; line-height: .95; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .d-h1 { font-size: clamp(40px, 5vw, 84px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .d-h2 { font-size: clamp(34px, 3.8vw, 60px); letter-spacing: -.03em; line-height: 1; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .cvquote blockquote p { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.pre__pct, .hero__num, .imm__numwin, .imm__text p, .d-fact span:last-child, .ocard__title, .icard__title, .imd__brew span, .imd__about p, .cvd__about p) { letter-spacing: -.02em; }
 /* Keep the hero's bottom row clear of the version toggle in the bottom-left corner. */
 .hero__foot { bottom: max(clamp(24px, 4vh, 40px), 64px); }
-html:is([data-ver='3'], [data-ver='4']) .hero__h1 .ln > span { text-wrap: balance; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .hero__h1 .ln > span { text-wrap: balance; }
 
 /* ───────────────────────── LinkedIn post header and footer ("Wall of Voices" Figma, 1386:3603) ─────────────────────────
    Sizes are in --u, one design pixel at the design card's 381px inner width; each card sets it for its own width. */
@@ -701,33 +703,219 @@ html:is([data-ver='3'], [data-ver='4']) .hero__h1 .ln > span { text-wrap: balanc
 
 /* V3: the hero posts take the same header and footer, scaled to the 300px card (298px inside the border);
    the "Read on LinkedIn" strip stays at the bottom. */
-html:is([data-ver='3'], [data-ver='4']) .lpost { --u: calc(298px / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: calc(12 * var(--u)); }
-html:is([data-ver='3'], [data-ver='4']) .lpost :is(.li__head, .li__actions) { font-family: var(--sans); }
-html:is([data-ver='3'], [data-ver='4']) .lpost .li__actions { margin: 0; }
-html:is([data-ver='3'], [data-ver='4']) .lpost__body { padding-top: 8px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .lpost { --u: calc(298px / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: calc(12 * var(--u)); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .lpost :is(.li__head, .li__actions) { font-family: var(--sans); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .lpost .li__actions { margin: 0; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .lpost__body { padding-top: 8px; }
 /* The photo (or the PMP badge) sits inset with rounded corners, like the photos on the cards below, lined up with the text. */
-html:is([data-ver='3'], [data-ver='4']) :is(.lpost__photo, .lpost__badge) { width: calc(100% - 32px); margin: 0 16px; border-radius: 10px; overflow: hidden; }
-html:is([data-ver='3'], [data-ver='4']) .hero__veil { border-radius: calc(12px * 298 / 381); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.lpost__photo, .lpost__badge) { width: calc(100% - 32px); margin: 0 16px; border-radius: 10px; overflow: hidden; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .hero__veil { border-radius: calc(12px * 298 / 381); }
 
 /* ───────────────────────── V3: LinkedIn header and footer on the V2 post cards ─────────────────────────
    The text and photo stay as they are; the header, footer and frame are the LinkedIn design's, scaled to the card:
    --u is one design pixel at the design card's 381px inner width (0.78px on a 300px rail tile), never more than 1px.
    The rail tiles grow by the header's extra height so their photos keep the same size. */
-html:is([data-ver='1'], [data-ver='2']) .v3-only, html:is([data-ver='3'], [data-ver='4']) .not-v3 { display: none !important; }
-html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) { container-type: inline-size; --u: min(1px, 100cqi / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: 12px; }
-html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) :is(.li__head, .li__actions) { font-family: var(--sans); }
+html:is([data-ver='1'], [data-ver='2']) .v3-only, html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .not-v3 { display: none !important; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.pt, .pc) { container-type: inline-size; --u: min(1px, 100cqi / 381); border: 1px solid rgba(140, 140, 140, .2); border-radius: 12px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.pt, .pc) :is(.li__head, .li__actions) { font-family: var(--sans); }
 /* The footer sits right under the photo (or text), 1 design pixel off the bottom edge. */
-html:is([data-ver='3'], [data-ver='4']) :is(.pt, .pc) .li__actions { margin: auto 0 var(--u); }
-html:is([data-ver='3'], [data-ver='4']) .pt { padding: 0; gap: 0; }
-html:is([data-ver='3'], [data-ver='4']) .pt--sm { height: calc(var(--v2-h) + 16px); border-radius: calc(12px * 298 / 381); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) :is(.pt, .pc) .li__actions { margin: auto 0 var(--u); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pt { padding: 0; gap: 0; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--sm { height: calc(var(--v2-h) + 16px); border-radius: calc(12px * 298 / 381); }
 /* 14px from the card edge, as before, now inside the 1px border. */
-html:is([data-ver='3'], [data-ver='4']) .pt--sm :is(.pt__text, .pt__photo) { margin: 8px 13px 0; }
-html:is([data-ver='3'], [data-ver='4']) .pt--lg { height: calc(clamp(460px, 36vw, 500px) + 14px); }
-html:is([data-ver='3'], [data-ver='4']) .pt--lg :is(.pt__text, .pt__photo) { margin: 12px 19px 0; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--sm :is(.pt__text, .pt__photo) { margin: 8px 13px 0; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--lg { height: calc(clamp(460px, 36vw, 500px) + 14px); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pt--lg :is(.pt__text, .pt__photo) { margin: 12px 19px 0; }
 /* The study abroad slide's corners (and its shadow) follow the card's. */
-html:is([data-ver='3'], [data-ver='4']) .sa-slot { border-radius: 12px; }
-html:is([data-ver='3'], [data-ver='4']) .pc .pc__text { padding-top: 8px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .sa-slot { border-radius: 12px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pc .pc__text { padding-top: 8px; }
 /* The post photo sits inset with rounded corners, lined up with the text, as on the rail cards and hero posts. */
-html:is([data-ver='3'], [data-ver='4']) .pc__photo { margin: 14px 18px 0; border-radius: 10px; }
-html:is([data-ver='3'], [data-ver='4']) .pc--card .pc__photo { margin: 12px 16px 0; }
-html:is([data-ver='3'], [data-ver='4']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2 + 16px); }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pc__photo { margin: 14px 18px 0; border-radius: 10px; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .pc--card .pc__photo { margin: 12px 16px 0; }
+html:is([data-ver='3'], [data-ver='4'], [data-ver='5']) .cvquote blockquote { height: calc((max(300px, min(39vh, 336px)) + 81px) * .8 * 1.2 + 16px); }
+
+/* ═════════════════════════ V5 ═════════════════════════
+   V4's copy in a reworked layout. Design language: editorial warm (cream, Fraunces italics, hairline rules).
+   - Chapter heads: an index line (number, section, what it holds), the copy's headline at full size, body, one action.
+   - Convocation: the posts hang from a line and swing a little when the rail moves.
+   - Phones and tablets: a page index in the header, a larger hero carousel, readable post cards,
+     the immersion stage as a swipeable reel, and the buttons after the text they belong to. */
+@property --tilt { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+/* ── Chapter head ── */
+.ch { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 44px); padding: 0 var(--pad-x); }
+.ch__idx { display: flex; align-items: baseline; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.ch__no { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 0; color: var(--red-deep); font-variant-numeric: lining-nums; }
+.ch__name { color: var(--ink); }
+.ch__rule { flex: 1; align-self: center; min-width: 20px; height: 1px; background: var(--line); }
+.ch__meta { font-size: 13px; font-weight: 500; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
+.ch__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px clamp(32px, 6vw, 112px); align-items: end; }
+.ch__title { margin: 0; font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144, 'SOFT' 50; font-size: clamp(34px, 4.3vw, 68px); line-height: 1.03; letter-spacing: -.03em; text-wrap: balance; }
+.ch__em { font-style: italic; color: var(--muted); }
+.ch__side { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-bottom: 6px; }
+.ch__p { margin: 0; max-width: 44ch; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.ch__cta { display: block; }
+.ch__cta .viewall { display: inline-flex; }
+.ch--dark .ch__idx { color: rgba(243, 238, 230, .62); }
+.ch--dark .ch__no { color: var(--red-bright); }
+.ch--dark .ch__name { color: var(--cream); }
+.ch--dark .ch__rule { background: rgba(243, 238, 230, .2); }
+.ch--dark .ch__title { color: var(--white); }
+.ch--dark .ch__em { color: var(--red-bright); }
+.ch--dark .ch__p { color: var(--on-dark-muted); }
+.ch--stack { padding: 0; gap: 18px; }
+.ch--stack .ch__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ch--stack .ch__title { font-size: clamp(30px, 2.8vw, 42px); }
+.ch--stack .ch__p { font-size: 15px; color: rgba(255, 255, 255, .82); }
+@media (max-width: 899px) {
+  .ch__grid { grid-template-columns: minmax(0, 1fr); }
+  .ch__side { gap: 20px; }
+  .ch__title { font-size: clamp(34px, 6.4vw, 54px); }
+}
+@media (max-width: 480px) { .ch__cta .viewall { padding: 0 20px; font-size: 14.5px; white-space: nowrap; } }
+@media (max-width: 380px) { .ch__cta .viewall { padding: 0 16px; font-size: 13.5px; } }
+@media (max-width: 560px) {
+  .ch__idx { flex-wrap: wrap; row-gap: 8px; }
+  .ch__meta { flex-basis: 100%; }
+}
+.abroad > .ch { padding-bottom: clamp(32px, 3.4vw, 52px); }
+.words > .ch { padding-bottom: clamp(40px, 4.4vw, 64px); }
+.imm > .ch { padding-top: clamp(88px, 13vh, 150px); padding-bottom: 30px; }
+
+/* ── Post cards in the rails: wider, with text you can read on a phone ── */
+html[data-ver='5'] .pt--sm { width: clamp(300px, 23vw, 340px); min-width: 0; height: auto; --u: max(.9px, min(1px, 100cqi / 381)); border-radius: 12px; }
+html[data-ver='5'] .pt--sm .pt__text { flex: none; height: calc(1.5em * 5); margin: 10px 15px 0; font-size: 14.5px; }
+html[data-ver='5'] .pt--sm .pt__photo { height: auto; aspect-ratio: 4 / 3; margin: 12px 15px 0; }
+html[data-ver='5'] .tile__cap { font-size: 13px; }
+@media (max-width: 720px) { html[data-ver='5'] .pt--sm { width: min(82vw, 330px); } }
+
+/* ── Convocation: posts on a line ──
+   A hairline runs above the rail and each card hangs from it by a clip, a touch off level.
+   --sway comes from the motion engine (the cards swing when the rail moves); hovering straightens a card. */
+html[data-ver='5'] .conv__track { align-items: stretch; padding-top: 72px; }
+html[data-ver='5'] .conv__track::before { content: ''; position: absolute; left: 0; right: 0; top: 62px; height: 1px; background: rgba(14, 12, 11, .3); }
+html[data-ver='5'] .conv__track > * { transition: --tilt .6s var(--ease); }
+html[data-ver='5'] .conv__track > :nth-child(5n + 1) { --tilt: -1deg; --amp: 1; }
+html[data-ver='5'] .conv__track > :nth-child(5n + 2) { --tilt: .7deg; --amp: .82; }
+html[data-ver='5'] .conv__track > :nth-child(5n + 3) { --tilt: -.5deg; --amp: 1.15; }
+html[data-ver='5'] .conv__track > :nth-child(5n + 4) { --tilt: 1.1deg; --amp: .9; }
+html[data-ver='5'] .conv__track > :nth-child(5n) { --tilt: -.8deg; --amp: 1.06; }
+html[data-ver='5'] .conv__track > :is(:hover, :focus-visible) { --tilt: 0deg; }
+html[data-ver='5'] .conv__track .pt--sm, html[data-ver='5'] .cvquote blockquote { position: relative; transform-origin: 50% -10px; rotate: calc(var(--tilt) + var(--sway, 0deg) * var(--amp, 1)); }
+html[data-ver='5'] .conv__track .pt--sm::before, html[data-ver='5'] .cvquote blockquote::before { content: ''; position: absolute; z-index: 2; left: 50%; top: -17px; width: 9px; height: 25px; margin-left: -4.5px; border-radius: 2.5px; background: linear-gradient(180deg, #2A2723 0 46%, var(--ink) 46% 100%); box-shadow: 0 2px 4px rgba(14, 12, 11, .25); }
+html[data-ver='5'] .cvquote blockquote { flex: 1; height: auto; width: clamp(240px, 21vw, 315px); border-radius: 12px; }
+@media (max-width: 720px) { html[data-ver='5'] .cvquote blockquote { width: min(74vw, 300px); } }
+@media (prefers-reduced-motion: reduce) { html[data-ver='5'] .conv__track > * { transition: none; } }
+
+/* ── Study abroad: the action lives in the chapter head; the carousel gets visible controls ── */
+html[data-ver='5'] .panel__h3 { padding-right: clamp(20px, 5vw, 76px); }
+.sa-ctl { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 0 22px; }
+.sa-ctl__btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1px solid rgba(14, 12, 11, .22); background: rgba(255, 255, 255, .72); color: var(--ink); font-size: 18px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.sa-ctl__btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.sa-ctl__btn:focus-visible, .hdr__menu:focus-visible, .idx__close:focus-visible, .idx__row:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.sa-ctl__n { min-width: 68px; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sa-ctl__n b { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: 0; color: var(--ink); }
+
+/* ── Immersion ── */
+.imm__cap { display: none; }
+html[data-ver='5'] .imm__left { max-width: 460px; }
+html[data-ver='5'] .imm__left .ch__cta { display: none; }
+@media (min-width: 1024px) and (max-height: 980px) {
+  /* Short desktop windows: tighten the pinned column so the counter stays on screen. */
+  html[data-ver='5'] .imm-step__go { min-height: 54px; }
+  html[data-ver='5'] .imm__numwin { font-size: 52px; }
+  html[data-ver='5'] .imm__texts { min-height: 120px; }
+  html[data-ver='5'] .imm__text p { font-size: 26px; }
+  html[data-ver='5'] .imm__counter { gap: 12px; }
+}
+@media (max-width: 1023px) {
+  /* Phones and tablets: no pinned stage. The header reads top to bottom, then the three images
+     become a reel you swipe sideways; each caption stays in view while its image passes. */
+  html[data-ver='5'] .imm__stage { height: auto; }
+  html[data-ver='5'] .imm__sticky { position: relative; height: auto; min-height: 0; }
+  html[data-ver='5'] .imm__shade { background: linear-gradient(180deg, rgba(18, 10, 5, .86) 0%, rgba(18, 10, 5, .7) 60%, rgba(18, 10, 5, .82) 100%); }
+  html[data-ver='5'] .imm__grid { position: relative; inset: auto; flex-direction: column; flex-wrap: nowrap; gap: clamp(28px, 5vw, 44px); padding: clamp(88px, 13vh, 132px) 0 clamp(48px, 8vh, 80px); }
+  html[data-ver='5'] .imm__left { flex: none; max-width: none; padding: 0 var(--pad-x); }
+  html[data-ver='5'] .imm__left .ch--stack .ch__title { font-size: clamp(34px, 6vw, 52px); }
+  html[data-ver='5'] .imm__left .ch--stack .ch__p { font-size: 16px; max-width: 52ch; }
+  html[data-ver='5'] :is(.imm__steps, .imm__counter, .imm__all) { display: none; }
+  html[data-ver='5'] .imm__left .ch__cta { display: block; }
+  html[data-ver='5'] .imm__media { flex: none; display: flex; align-items: flex-start; gap: clamp(24px, 5vw, 48px); min-height: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: var(--pad-x); padding: 4px var(--pad-x) 16px; scrollbar-width: none; }
+  html[data-ver='5'] .imm__media::-webkit-scrollbar { display: none; }
+  html[data-ver='5'] .imm__card { position: relative; inset: auto; flex: none; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; scroll-snap-align: start; transform: none !important; filter: none !important; opacity: 1 !important; }
+  html[data-ver='5'] .imm__card img { width: auto; height: clamp(240px, 40vh, 400px); max-width: none; max-height: none; box-shadow: none; }
+  /* The first image is one post between two blurred ones: show just the post. */
+  html[data-ver='5'] .imm__card:first-child img { width: min(72vw, 340px); height: auto; aspect-ratio: 650 / 957; object-fit: cover; object-position: 46.7% 50%; border-radius: 10px; }
+  html[data-ver='5'] .imm__cap { order: -1; position: sticky; left: var(--pad-x); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: min(78vw, 400px); }
+  .imm__cap > span { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; }
+  .imm__cap p { margin: 0; font-family: var(--serif); font-size: clamp(22px, 3.4vw, 30px); line-height: 1.14; letter-spacing: -.015em; color: var(--white); text-wrap: balance; }
+  .imm__capgo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; margin-top: 4px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); font-size: 14px; font-weight: 600; color: var(--white); transition: background .3s, color .3s, border-color .3s; }
+  .imm__capgo:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+}
+
+/* ── Header: page index on phones and tablets ── */
+.hdr__menu { display: none; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.hdr__menu span, .hdr__menu span::before { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--cream); }
+.hdr__menu span { position: relative; translate: 0 -4px; }
+.hdr__menu span::before { content: ''; position: absolute; left: 0; top: 8px; width: 14px; margin-left: 8px; }
+@media (max-width: 899px) {
+  html[data-ver='5'] .hdr { gap: 10px; }
+  html[data-ver='5'] .hdr .logo { margin-right: auto; }
+  html[data-ver='5'] .hdr__menu { display: flex; }
+}
+@media (max-width: 480px) { html[data-ver='5'] .hdr { height: 60px; } html[data-ver='5'] .hdr__cta { padding: 10px 16px; } }
+.idx { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0 var(--hdr-x) calc(28px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--cream); flex-direction: column; overflow-y: auto; opacity: 0; translate: 0 14px; transition: opacity .3s var(--ease), translate .4s var(--ease), display .4s allow-discrete, overlay .4s allow-discrete; }
+.idx:popover-open { display: flex; opacity: 1; translate: 0 0; }
+@starting-style { .idx:popover-open { opacity: 0; translate: 0 14px; } }
+.idx::backdrop { background: var(--ink); }
+.idx__top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.idx__close { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .28); background: transparent; color: var(--cream); font-size: 13px; font-weight: 600; cursor: pointer; }
+.idx__list { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 12px 0 28px; }
+.idx__row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: clamp(14px, 2.4vh, 22px) 0; border-top: 1px solid rgba(243, 238, 230, .16); color: var(--cream); }
+.idx__row:last-child { border-bottom: 1px solid rgba(243, 238, 230, .16); }
+.idx__no { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--red-bright); font-variant-numeric: lining-nums; }
+.idx__name { font-family: var(--serif); font-variation-settings: 'opsz' 144, 'SOFT' 50; font-size: clamp(30px, 8vw, 46px); line-height: 1.05; letter-spacing: -.03em; }
+.idx__arr { font-size: 18px; color: rgba(243, 238, 230, .6); transition: translate .5s var(--ease), color .3s; }
+.idx__row:hover .idx__arr { translate: 6px 0; color: var(--cream); }
+.idx__cta { flex: none; justify-content: center; padding: 18px 28px; background: var(--cream); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .idx { transition: none; translate: none; } }
+
+/* ── Hero on phones and tablets ── */
+@media (max-width: 1100px) { html[data-ver='5'] .hero__stage { --rig-scale: .92; } }
+/* Short windows (a tablet on its side): let the hero fit the screen so the count and the action stay in view. */
+@media (min-width: 721px) and (max-height: 899px) { html[data-ver='5'] .hero { min-height: 700px; } }
+@media (max-width: 720px) {
+  /* Headline, body and action first; then the carousel at a size you can read, and the count under it. */
+  html[data-ver='5'] .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding-bottom: 76px; }
+  html[data-ver='5'] .hero__copy { gap: 18px; padding: 100px 22px 0; }
+  html[data-ver='5'] .hero__eyebrow { font-size: 11px; gap: 10px; letter-spacing: .22em; }
+  html[data-ver='5'] .hero__h1 { font-size: clamp(40px, 11.6vw, 58px); line-height: 1.02; }
+  html[data-ver='5'] .hero__lede { max-width: 36ch; font-size: 16px; }
+  html[data-ver='5'] .hero__foot { display: contents; }
+  html[data-ver='5'] .hero__foot > span:empty { display: none; }
+  html[data-ver='5'] .hero__cta { order: 2; position: relative; z-index: 3; align-self: center; margin-top: 24px; padding: 16px 26px; font-size: 15px; }
+  html[data-ver='5'] .hero__stage { order: 3; height: 380px; margin-top: 20px; --rig-scale: .84; }
+  html[data-ver='5'] .hero__count { order: 4; position: relative; z-index: 3; flex-direction: row; align-items: baseline; justify-content: center; gap: 10px; margin-top: 10px; }
+  html[data-ver='5'] .hero__num { font-size: 30px; line-height: 1; }
+  html[data-ver='5'] .hero__glow { top: 70%; }
+}
+
+/* ── Closing section and footer ── */
+@media (max-width: 560px) {
+  html[data-ver='5'] .close { padding-top: 104px; padding-bottom: 96px; }
+  html[data-ver='5'] .close__ctas { flex-direction: column; align-self: stretch; }
+  html[data-ver='5'] .close__ctas .pill { justify-content: center; }
+}
+.foot5 { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); padding: clamp(48px, 7vh, 80px) var(--pad-x) 0; }
+.foot5__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; padding-bottom: clamp(40px, 6vw, 88px); }
+.foot5__top p { margin: 0; max-width: 36ch; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); text-wrap: pretty; }
+.foot5__nav { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 4px clamp(28px, 5vw, 72px); }
+.foot5__nav a { display: flex; align-items: baseline; gap: 12px; min-height: 36px; font-size: 15px; font-weight: 500; color: var(--cream); transition: color .3s; }
+.foot5__nav a:hover { color: var(--red-bright); }
+.foot5__nav span { width: 22px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--red-bright); font-variant-numeric: lining-nums; }
+.foot5__mark { display: block; margin: 0 -.05em -.13em; font-size: 27.5vw; font-weight: 700; line-height: .8; letter-spacing: -.06em; white-space: nowrap; color: var(--red); user-select: none; }
+@media (max-width: 560px) { .foot5__nav { grid-template-columns: minmax(0, 1fr); } }
+
+/* The version toggle is a review tool: keep it small on phones so it covers less of the page. */
+@media (max-width: 720px) { .vtoggle button { min-width: 34px; padding: 0 8px; } }
+

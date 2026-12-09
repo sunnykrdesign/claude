@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LandingMotion, type HeaderState } from '@/lib/landingMotion';
-import { ABROAD_POSTS, NAV, POST_COUNT } from '@/lib/landing';
+import { ABROAD_POSTS, CHAPTERS, NAV, POST_COUNT } from '@/lib/landing';
 import { Hero, Manifesto } from './Hero';
 import { Convocation } from './Convocation';
 import { StudyAbroad } from './StudyAbroad';
@@ -71,8 +71,27 @@ export function Landing() {
           ))}
         </nav>
         <a href="#" className="hdr__cta">Explore programmes</a>
+        {/* V5, phones and tablets: the section links move into a full-screen index. */}
+        <button type="button" className="hdr__menu v5-only" popoverTarget="p5-index" aria-label="Open the page index"><span aria-hidden="true" /></button>
         <span id="hdr-prog" className="hdr__prog" />
       </header>
+
+      <div id="p5-index" popover="auto" className="idx" aria-label="Page index">
+        <div className="idx__top">
+          <span className="logo">upGrad</span>
+          <button type="button" className="idx__close" popoverTarget="p5-index" popoverTargetAction="hide">Close</button>
+        </div>
+        <nav className="idx__list" aria-label="Sections">
+          {CHAPTERS.map(([id, label], i) => (
+            <a key={id} href={'#' + id} className="idx__row" onClick={e => { document.getElementById('p5-index')?.hidePopover(); goTo(id)(e); }}>
+              <span className="idx__no">{'0' + (i + 1)}</span>
+              <span className="idx__name">{label}</span>
+              <span className="idx__arr" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </nav>
+        <a href="#" className="pill idx__cta">Explore programmes<span className="arr arr--x">→</span></a>
+      </div>
 
       <main>
         <Hero onRead={goTo('p5-man')} />
@@ -84,7 +103,18 @@ export function Landing() {
         <Close />
       </main>
 
-      <footer className="foot">
+      <footer className="foot5 v5-only">
+        <div className="foot5__top">
+          <p>Explore posts shared by upGrad learners. Each post links to the original on its author’s profile.</p>
+          <nav className="foot5__nav" aria-label="Sections">
+            {CHAPTERS.map(([id, label], i) => (
+              <a key={id} href={'#' + id} onClick={goTo(id)}><span>{'0' + (i + 1)}</span>{label}</a>
+            ))}
+          </nav>
+        </div>
+        <span className="foot5__mark" aria-hidden="true">upGrad</span>
+      </footer>
+      <footer className="foot pre-v5">
         <span className="logo">upGrad</span>
         <p><Copy old="Every post on this page links to the live original on its author’s profile. We didn’t edit a word." v4="Explore posts shared by upGrad learners. Each post links to the original on its author’s profile." /></p>
       </footer>
