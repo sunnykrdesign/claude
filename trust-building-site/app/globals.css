@@ -638,7 +638,12 @@ html[data-ver='1'] .v2-only, html:is([data-ver='2'], [data-ver='3'], [data-ver='
 html:not([data-ver='4'], [data-ver='5']) .v4-only, html:is([data-ver='4'], [data-ver='5']) .pre-v4 { display: none !important; }
 /* V5 keeps V4's copy and reworks the layout: its own section headers, phone and tablet layouts, and details. */
 html:not([data-ver='5']) .v5-only, html[data-ver='5'] .pre-v5 { display: none !important; }
-.vtoggle { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 280; display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.devbar { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 280; display: flex; align-items: center; gap: 8px; }
+html[data-embed] .devbar { display: none; }
+/* Inside the phone preview: no scrollbar, as on a phone. */
+html[data-embed] { scrollbar-width: none; }
+html[data-embed]::-webkit-scrollbar { display: none; }
+.vtoggle { display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .vtoggle button { min-width: 44px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(243, 238, 230, .7); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background-color .3s, color .3s; }
 .vtoggle button:hover { color: var(--cream); }
 html[data-ver='1'] .vtoggle [data-set-ver='1'], html[data-ver='2'] .vtoggle [data-set-ver='2'], html[data-ver='3'] .vtoggle [data-set-ver='3'], html[data-ver='4'] .vtoggle [data-set-ver='4'], html[data-ver='5'] .vtoggle [data-set-ver='5'] { background: var(--cream); color: var(--ink); }
@@ -932,4 +937,20 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
 
 /* The version toggle is a review tool: keep it small on phones so it covers less of the page. */
 @media (max-width: 720px) { .vtoggle button { min-width: 34px; padding: 0 8px; } }
+
+/* ── Phone preview (V5, desktop): a button by the version toggle opens the page at phone size,
+      running inside the <phone-in-hand> component ── */
+.ppv-btn { display: none; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: rgba(243, 238, 230, .86); font-size: 12px; font-weight: 600; letter-spacing: .04em; cursor: pointer; transition: background-color .3s, color .3s; }
+.ppv-btn:hover { background: var(--cream); color: var(--ink); }
+.ppv-btn:focus-visible, .ppv__close:focus-visible, .ppv__modes button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@media (min-width: 900px) { html[data-ver='5'] .ppv-btn { display: inline-flex; } }
+.ppv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #DACDDE; }
+.ppv::backdrop { background: #15171C; }
+.ppv__stage, .ppv__stage phone-in-hand { display: block; width: 100%; height: 100%; }
+.ppv__stage phone-in-hand { --pih-bar: var(--ink); --pih-bar-ink: #fff; }
+.ppv__close, .ppv__modes { position: absolute; z-index: 2; }
+.ppv__close { top: 16px; right: 16px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--ink); color: var(--cream); font-size: 13px; font-weight: 600; cursor: pointer; }
+.ppv__modes { left: 16px; bottom: 16px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(14, 12, 11, .82); }
+.ppv__modes button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: rgba(243, 238, 230, .76); font-size: 12px; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+.ppv__modes button[aria-pressed='true'] { background: var(--cream); color: var(--ink); }
 

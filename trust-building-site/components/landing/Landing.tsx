@@ -29,7 +29,8 @@ export function Landing() {
       getSa: () => saRef.current,
       saGo,
       saCount: ABROAD_POSTS.length,
-      skipPreload: location.hash.length > 1,
+      // No loading screen when arriving on a #hash, or inside the phone preview.
+      skipPreload: location.hash.length > 1 || 'embed' in document.documentElement.dataset,
     });
     motion.current = m;
     m.start();
