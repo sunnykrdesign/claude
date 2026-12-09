@@ -14,7 +14,7 @@ export function Hero({ onRead }: { onRead: (e: React.MouseEvent) => void }) {
           <span className="ln"><span data-ln="1">Don’t take our word for it.</span></span>
           <span className="ln"><span data-ln="1" className="accent">Take theirs.</span></span>
         </h1>
-        <p data-hf="1" className="hero__lede"><Copy old="Real posts from upGrad learners, on their own profiles, in their own words." v4="A university you’ve always wanted to attend. A graduation you can already picture your family at. See what learning with upGrad has meant to people who once stood where you are." /></p>
+        <p data-hf="1" className="hero__lede"><Copy old="Real posts from upGrad learners, on their own profiles, in their own words." v4={<>{/* V5 on phones shows only the last sentence, to leave room for the carousel. */}<span className="hero__lede-more">A university you’ve always wanted to attend. A graduation you can already picture your family at. </span>See what learning with upGrad has meant to people who once stood where you are.</>} /></p>
       </div>
 
       <div

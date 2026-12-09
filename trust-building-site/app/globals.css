@@ -904,17 +904,21 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
 /* Short windows (a tablet on its side): let the hero fit the screen so the count and the action stay in view. */
 @media (min-width: 721px) and (max-height: 899px) { html[data-ver='5'] .hero { min-height: 700px; } }
 @media (max-width: 720px) {
-  /* Headline, body and action first; then the carousel at a size you can read, and the count under it. */
+  /* Headline and body first; then the carousel at a size you can read, and the count under it. */
   html[data-ver='5'] .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding-bottom: 76px; }
   html[data-ver='5'] .hero__copy { gap: 18px; padding: 100px 22px 0; }
   html[data-ver='5'] .hero__eyebrow { font-size: 11px; gap: 10px; letter-spacing: .22em; }
   html[data-ver='5'] .hero__h1 { font-size: clamp(40px, 11.6vw, 58px); line-height: 1.02; }
-  html[data-ver='5'] .hero__lede { max-width: 36ch; font-size: 16px; }
+  html[data-ver='5'] .hero__lede { max-width: 32ch; font-size: 16px; }
+  /* On phones the body copy is its last sentence only, so the carousel sits higher. */
+  html[data-ver='5'] .hero__lede-more { display: none; }
   html[data-ver='5'] .hero__foot { display: contents; }
   html[data-ver='5'] .hero__foot > span:empty { display: none; }
-  html[data-ver='5'] .hero__cta { order: 2; position: relative; z-index: 3; align-self: center; margin-top: 24px; padding: 16px 26px; font-size: 15px; }
+  /* No button here on phones: the carousel right below is the next thing to look at, and it needs the room. */
+  html[data-ver='5'] .hero__cta { display: none; }
   html[data-ver='5'] .hero__stage { order: 3; height: 380px; margin-top: 20px; --rig-scale: .84; }
-  html[data-ver='5'] .hero__count { order: 4; position: relative; z-index: 3; flex-direction: row; align-items: baseline; justify-content: center; gap: 10px; margin-top: 10px; }
+  html[data-ver='5'] .hero__rig { top: calc(50% - 12px); }
+  html[data-ver='5'] .hero__count { order: 4; position: relative; z-index: 3; flex-direction: row; align-items: baseline; justify-content: center; gap: 10px; margin-top: 22px; }
   html[data-ver='5'] .hero__num { font-size: 30px; line-height: 1; }
   html[data-ver='5'] .hero__glow { top: 70%; }
 }
