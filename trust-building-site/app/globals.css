@@ -908,7 +908,7 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
   html[data-ver='5'] .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding-bottom: 76px; }
   html[data-ver='5'] .hero__copy { gap: 18px; padding: 100px 22px 0; }
   html[data-ver='5'] .hero__eyebrow { font-size: 11px; gap: 10px; letter-spacing: .22em; }
-  html[data-ver='5'] .hero__h1 { font-size: clamp(40px, 11.6vw, 58px); line-height: 1.02; }
+  html[data-ver='5'] .hero__h1 { font-size: clamp(32px, 9vw, 44px); line-height: 1.04; }
   html[data-ver='5'] .hero__lede { max-width: 32ch; font-size: 16px; }
   /* On phones the body copy is its last sentence only, so the carousel sits higher. */
   html[data-ver='5'] .hero__lede-more { display: none; }
