@@ -107,11 +107,6 @@ export function Landing() {
       <footer className="foot5 v5-only">
         <div className="foot5__top">
           <p>Explore posts shared by upGrad learners. Each post links to the original on its author’s profile.</p>
-          <nav className="foot5__nav" aria-label="Sections">
-            {CHAPTERS.map(([id, label], i) => (
-              <a key={id} href={'#' + id} onClick={goTo(id)}><span>{'0' + (i + 1)}</span>{label}</a>
-            ))}
-          </nav>
         </div>
         <span className="foot5__mark" aria-hidden="true">upGrad</span>
       </footer>

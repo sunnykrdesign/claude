@@ -24,7 +24,7 @@ export function Immersion({ goStep }: { goStep: (i: number) => void }) {
                   meta={`From the Ground Up · ${IMMERSIONS.length} cities`}
                   lines={['There’s a lot to look forward to', 'between classes.']}
                   body="You could meet someone working in a field you want to enter, or get a fresh perspective on a challenge from your own workplace. See what learners took away from meeting in person."
-                  cta={<Link href="/immersion/" className="viewall imm__cta5">Explore immersion experiences →</Link>}
+                  cta={<Link href="/immersion/" className="viewall imm__cta5">Explore <span className="wide-only">immersion </span>experiences →</Link>}
                 />
                 <div data-lines="1" className="shead__titles pre-v5">
                   <span className="eyebrow eyebrow--lg">03</span>

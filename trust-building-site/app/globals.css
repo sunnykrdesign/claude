@@ -933,6 +933,8 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
   html[data-ver='5'] .hero__lede { max-width: 32ch; font-size: 16px; }
   /* On phones the body copy is its last sentence only, so the carousel sits higher. */
   html[data-ver='5'] .hero__lede-more { display: none; }
+  /* Words a phone-width button or line can do without (they stay on wider screens). */
+  html[data-ver='5'] .wide-only { display: none; }
   html[data-ver='5'] .hero__foot { display: contents; }
   html[data-ver='5'] .hero__foot > span:empty { display: none; }
   /* No button here on phones: the carousel right below is the next thing to look at, and it needs the room. */
@@ -950,14 +952,9 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
   html[data-ver='5'] .close__ctas .pill { justify-content: center; }
 }
 .foot5 { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); padding: clamp(48px, 7vh, 80px) var(--pad-x) 0; }
-.foot5__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; padding-bottom: clamp(40px, 6vw, 88px); }
-.foot5__top p { margin: 0; max-width: 36ch; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); text-wrap: pretty; }
-.foot5__nav { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 4px clamp(28px, 5vw, 72px); }
-.foot5__nav a { display: flex; align-items: baseline; gap: 12px; min-height: 36px; font-size: 15px; font-weight: 500; color: var(--cream); transition: color .3s; }
-.foot5__nav a:hover { color: var(--red-bright); }
-.foot5__nav span { width: 22px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--red-bright); font-variant-numeric: lining-nums; }
+.foot5__top { padding-bottom: clamp(32px, 5vw, 72px); }
+.foot5__top p { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); text-wrap: pretty; }
 .foot5__mark { display: block; margin: 0 -.05em -.13em; font-size: 27.5vw; font-weight: 700; line-height: .8; letter-spacing: -.06em; white-space: nowrap; color: var(--red); user-select: none; }
-@media (max-width: 560px) { .foot5__nav { grid-template-columns: minmax(0, 1fr); } }
 
 /* The version toggle is a review tool: keep it small on phones so it covers less of the page. */
 @media (max-width: 720px) { .vtoggle button { min-width: 34px; padding: 0 8px; } }

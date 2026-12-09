@@ -24,7 +24,7 @@ export function StudyAbroad({ active, go, onPause }: Props) {
         meta={`${ABROAD_STORY_POSTS.length} posts · ${ABROAD_VIDEOS.length} videos`}
         lines={['The university you’ve been looking up', 'could be where you’re headed.']}
         body="Right now, you’re researching. Soon, you could be exploring a campus abroad. Hear from learners who made the move."
-        cta={<Link href={ABROAD_HREF} className="viewall">Explore their study abroad experiences →</Link>}
+        cta={<Link href={ABROAD_HREF} className="viewall">Explore their <span className="wide-only">study abroad </span>experiences →</Link>}
       />
       <div className="shead pre-v5">
         <div data-lines="1" className="shead__titles">
