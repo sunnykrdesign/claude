@@ -12,7 +12,7 @@ const ensure = () => loading ??= new Promise((ok, fail) => {
 });
 
 /**
- * V5, desktop: a button beside the version toggle that shows the current page at phone size,
+ * V5, screens wider than a phone: a button beside the version toggle that shows the current page at phone size,
  * running live inside a phone held in a hand. Hidden on small screens and inside the preview itself.
  */
 export function PhonePreview() {

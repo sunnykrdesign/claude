@@ -943,7 +943,8 @@ html[data-ver='5'] .imm__left .ch__cta { display: none; }
 .ppv-btn { display: none; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, .18); background: rgba(14, 12, 11, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: rgba(243, 238, 230, .86); font-size: 12px; font-weight: 600; letter-spacing: .04em; cursor: pointer; transition: background-color .3s, color .3s; }
 .ppv-btn:hover { background: var(--cream); color: var(--ink); }
 .ppv-btn:focus-visible, .ppv__close:focus-visible, .ppv__modes button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-@media (min-width: 900px) { html[data-ver='5'] .ppv-btn { display: inline-flex; } }
+/* Shown on anything wider than a phone: laptops with display scaling or browser zoom report less width than you'd expect. */
+@media (min-width: 600px) { html[data-ver='5'] .ppv-btn { display: inline-flex; } }
 .ppv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #DACDDE; }
 .ppv::backdrop { background: #15171C; }
 .ppv__stage, .ppv__stage phone-in-hand { display: block; width: 100%; height: 100%; }
